@@ -1,0 +1,6 @@
+Name, Age, Department, Marks
+Ali, 20, CS, 78
+Sara, 21, AI, 85
+Ahmed, 19, CS, 92
+Hina, 22, SE, 67
+Usman, 20, AI, 88

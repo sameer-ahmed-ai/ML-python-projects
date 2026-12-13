@@ -1,60 +1,65 @@
-###############     Question 1: K-Nearest Neighbors (KNN)    #####################
+"""Question 1: K-Nearest Neighbors (KNN) - loan risk prediction.
+
+Predicts the risk category for a new applicant with K=3, compares the
+result with scaled features, then tests K = 1, 3, 5, 7 on a
+train/test split.
+
+Dataset: knn_loan_risk_dataset.csv (sample data included in this folder)
+"""
+
+from pathlib import Path
+
 import pandas as pd
-from sklearn.neighbors import KNeighborsClassifier
-from sklearn.model_selection import train_test_split
-from sklearn.preprocessing import StandardScaler
 from sklearn.metrics import accuracy_score
+from sklearn.model_selection import train_test_split
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.preprocessing import StandardScaler
+
+DATA_FILE = Path(__file__).parent / "knn_loan_risk_dataset.csv"
 
 
-df = pd.read_csv("knn_loan_risk_dataset - knn_loan_risk_dataset.csv")
+def main():
+    df = pd.read_csv(DATA_FILE)
 
-X = df[["AnnualIncome_Thousands", "ExistingDebt_Thousands"]]
-y = df["Risk"]
+    X = df[["AnnualIncome_Thousands", "ExistingDebt_Thousands"]]
+    y = df["Risk"]
 
-print(df)
+    print(df.head())
 
-valid_data = X.notna().all(axis=1)
+    # Drop rows with missing feature values.
+    valid_data = X.notna().all(axis=1)
+    X = X[valid_data]
+    y = y[valid_data]
 
-X = X[valid_data]
-y = y[valid_data]
+    new_applicant = pd.DataFrame(
+        [[43, 14]], columns=["AnnualIncome_Thousands", "ExistingDebt_Thousands"]
+    )
 
-new_applicant = [[43, 14]]
+    # K=3 prediction on the original (unscaled) features.
+    model = KNeighborsClassifier(n_neighbors=3)
+    model.fit(X, y)
+    print("K=3 Prediction:", model.predict(new_applicant)[0])
 
-model = KNeighborsClassifier(n_neighbors=3)
-model.fit(X, y)
+    # Same prediction after scaling the features.
+    scaler = StandardScaler()
+    X_scaled = scaler.fit_transform(X)
+    new_applicant_scaled = scaler.transform(new_applicant)
 
-prediction = model.predict(new_applicant)
+    scaled_model = KNeighborsClassifier(n_neighbors=3)
+    scaled_model.fit(X_scaled, y)
+    print("Scaled K=3 Prediction:", scaled_model.predict(new_applicant_scaled)[0])
 
-print("K=3 Prediction:", prediction[0])
+    # Compare different K values on a train/test split.
+    X_train, X_test, y_train, y_test = train_test_split(
+        X, y, test_size=0.2, random_state=42, stratify=y
+    )
 
-scaler = StandardScaler()
+    for k in [1, 3, 5, 7]:
+        knn = KNeighborsClassifier(n_neighbors=k)
+        knn.fit(X_train, y_train)
+        accuracy = accuracy_score(y_test, knn.predict(X_test))
+        print("K =", k, "Accuracy =", round(accuracy, 4))
 
-X_scaled = scaler.fit_transform(X)
-new_applicant_scaled = scaler.transform(new_applicant)
 
-scaled_model = KNeighborsClassifier(n_neighbors=3)
-scaled_model.fit(X_scaled, y)
-
-scaled_prediction = scaled_model.predict(new_applicant_scaled)
-
-print("Scaled K=3 Prediction:", scaled_prediction[0])
-
-X_train, X_test, y_train, y_test = train_test_split(
-    X,
-    y,
-    test_size=0.2,
-    random_state=42,
-    stratify=y
-)
-
-k_values = [1, 3, 5, 7]
-
-for k in k_values:
-    knn = KNeighborsClassifier(n_neighbors=k)
-    knn.fit(X_train, y_train)
-
-    y_pred = knn.predict(X_test)
-
-    accuracy = accuracy_score(y_test, y_pred)
-
-    print("K =", k, "Accuracy =", accuracy)
+if __name__ == "__main__":
+    main()
