@@ -28,7 +28,7 @@ machine learning classification and regression, data preprocessing, and model ev
 ## How to run
 
 ```bash
-git clone https://github.com/Sameer4240360/ML-python-projects.git
+git clone https://github.com/sameer-ahmed-ai/ML-python-projects.git
 cd ML-python-projects
 pip install -r requirements.txt
 python 01-oop-python-tasks/oop_tasks.py
