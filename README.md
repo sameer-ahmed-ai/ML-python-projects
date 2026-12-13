@@ -18,6 +18,10 @@ machine learning classification and regression, data preprocessing, and model ev
 | [06-machine-learning-tasks](06-machine-learning-tasks) | Classification and regression tasks: KNN, Naive Bayes, SVM, decision trees, ensemble models, linear/polynomial/SGD regression, GridSearch tuning | scikit-learn, Pandas |
 | [07-data-preprocessing](07-data-preprocessing) | Scaling, ordinal encoding, missing values, imbalanced data (SMOTE), outlier detection/handling and PCA | scikit-learn, imbalanced-learn, Pandas |
 | [08-pandas-numpy-matplotlib-practice](08-pandas-numpy-matplotlib-practice) | Pandas questions, NumPy array practice, Series practice and Matplotlib charts | Pandas, NumPy, Matplotlib |
+| [09-matplotlib-graphs](09-matplotlib-graphs) | 22 graph examples: bar, line, pie, scatter and histogram charts | Matplotlib, Seaborn, NumPy |
+| [10-train-test-split](10-train-test-split) | Train/test split with Linear Regression and Logistic Regression | scikit-learn, Pandas |
+| [11-model-evaluation](11-model-evaluation) | StratifiedKFold, cross_val_score, Precision and Recall | scikit-learn |
+| [12-outlier-detection](12-outlier-detection) | Dealing with outliers using IQR, Percentile and Z-Score methods | Pandas, Matplotlib |
 
 ## How to run
 
