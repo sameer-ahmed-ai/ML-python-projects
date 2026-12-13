@@ -6,6 +6,8 @@ machine learning classification and regression, data preprocessing, and model ev
 
 **Author:** Sameer Ahmed · [LinkedIn](https://www.linkedin.com/in/sameer-ahmed-75111a359/)
 
+![Sample Matplotlib grouped bar graph](screenshots/ml-graph.png)
+
 ## Projects
 
 | Folder | What it covers | Main tools |
